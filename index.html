@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Resilient workaround for sandboxed environments where window.fetch has only a getter
+      try {
+        (function() {
+          var originalFetch = window.fetch;
+          var currentFetch = originalFetch;
+          try {
+            Object.defineProperty(window, 'fetch', {
+              get: function() {
+                return currentFetch;
+              },
+              set: function(newFetch) {
+                currentFetch = newFetch;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          } catch (e1) {
+            // If defining on window fails, try defining on Window.prototype
+            try {
+              Object.defineProperty(Window.prototype, 'fetch', {
+                get: function() {
+                  return currentFetch;
+                },
+                set: function(newFetch) {
+                  currentFetch = newFetch;
+                },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (e2) {
+              console.warn("Could not redefine fetch on Window.prototype:", e2);
+            }
+          }
+        })();
+      } catch (e) {
+        console.warn("Unable to patch window.fetch:", e);
+      }
+    </script>
+    <script type="module" crossorigin src="/kynrenasset/assets/index-BIuyc1PR.js"></script>
+    <link rel="stylesheet" crossorigin href="/kynrenasset/assets/index-qZS0MZG1.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
