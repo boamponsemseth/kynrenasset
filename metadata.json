@@ -1,0 +1,6 @@
+{
+  "name": "IT Asset Management & Helpdesk Hub",
+  "description": "An all-in-one IT asset inventory, real-time network topology visualizer, server rack/switch monitor, logical switch stack/cluster manager, and helpdesk ticketing/change management system with Firebase integration.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

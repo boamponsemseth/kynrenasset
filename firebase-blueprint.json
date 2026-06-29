@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "Asset": {
+      "title": "IT Asset",
+      "description": "Represents an IT asset in the company inventory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["computer", "phone", "software", "network_device", "printer", "rack", "enclosure", "till"] },
+        "status": { "type": "string", "enum": ["active", "inactive", "maintenance", "issue"] },
+        "serial": { "type": "string" },
+        "ipAddress": { "type": "string" },
+        "macAddress": { "type": "string" },
+        "ping": { "type": "number" },
+        "latency": { "type": "number" },
+        "assignedTo": { "type": "string" },
+        "acceptanceStatus": { "type": "string", "enum": ["pending", "accepted", "declined", "none"] },
+        "location": { "type": "string" },
+        "ports": { "type": "array" },
+        "lastSeen": { "type": "string" },
+        "rackPosition": { "type": "number" },
+        "rackUHeight": { "type": "number" }
+      },
+      "required": ["id", "name", "type", "status"]
+    },
+    "Ticket": {
+      "title": "Helpdesk Ticket",
+      "description": "A support or assistance ticket in the IT Helpdesk system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "processing", "pending", "solved", "closed"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "requesterEmail": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "category": { "type": "string" },
+        "isRecurring": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "status", "priority", "requesterEmail"]
+    },
+    "Problem": {
+      "title": "Helpdesk Problem",
+      "description": "Represents a underlying system problem linked to multiple incidents",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "investigating", "workaround", "resolved"] },
+        "impact": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "status"
+    },
+    "Change": {
+      "title": "Change Request",
+      "description": "A planned system or network infrastructure change change request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "pending_approval", "scheduled", "implemented", "rejected"] },
+        "risk": { "type": "string", "enum": ["low", "medium", "high"] },
+        "isRecurring": { "type": "boolean" },
+        "plannedStart": { "type": "string" },
+        "plannedEnd": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "status"]
+    },
+    "Log": {
+      "title": "Network Log",
+      "description": "A diagnostic, security, or network terminal connection event log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["security_alert", "diagnostic", "connection_failure", "active_session", "unauthorized_access"] },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "type", "severity", "message", "timestamp"]
+    },
+    "Project": {
+      "title": "IT Project",
+      "description": "An IT project to track milestones and planning",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["planning", "active", "completed", "on_hold"] },
+        "progress": { "type": "number" },
+        "dueDate": { "type": "string" }
+      },
+      "required": ["id", "name", "status"]
+    },
+    "User": {
+      "title": "System User",
+      "description": "A user, group member, entity owner, or administrator",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "technician", "user"] },
+        "group": { "type": "string" },
+        "entity": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "NVR": {
+      "title": "Network Video Recorder",
+      "description": "Represents a security NVR device coordinating IP cameras",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "ipAddress": { "type": "string" },
+        "port": { "type": "number" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "channelCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["online", "offline", "connecting"] },
+        "location": { "type": "string" },
+        "model": { "type": "string" },
+        "serialNumber": { "type": "string" }
+      },
+      "required": ["id", "name", "ipAddress", "port", "channelCount", "status"]
+    },
+    "Camera": {
+      "title": "IP Security Camera",
+      "description": "Represents an IP security camera linked to an NVR",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nvrId": { "type": "string" },
+        "channel": { "type": "number" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["online", "offline"] },
+        "ipAddress": { "type": "string" },
+        "resolution": { "type": "string" },
+        "fps": { "type": "number" },
+        "bitrateKbps": { "type": "number" },
+        "isRecording": { "type": "boolean" },
+        "ptzSupported": { "type": "boolean" },
+        "motionDetected": { "type": "boolean" },
+        "ipAddressing": { "type": "string", "enum": ["dhcp", "static"] },
+        "subnetMask": { "type": "string" },
+        "defaultGateway": { "type": "string" },
+        "httpPort": { "type": "number" },
+        "rtspPort": { "type": "number" },
+        "tcpPort": { "type": "number" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "streamProtocol": { "type": "string", "enum": ["rtsp", "mjpeg", "webrtc", "onvif", "hls"] },
+        "transportMode": { "type": "string", "enum": ["udp", "tcp"] },
+        "streamType": { "type": "string", "enum": ["main", "sub"] },
+        "streamPath": { "type": "string" }
+      },
+      "required": ["id", "nvrId", "channel", "name", "status", "ipAddress"]
+    },
+    "StockIssue": {
+      "title": "Stock Disbursed Issue",
+      "description": "Represents stock issued out to a person or department",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "stockId": { "type": "string" },
+        "stockName": { "type": "string" },
+        "category": { "type": "string" },
+        "issuedTo": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "price": { "type": "number" },
+        "issuedBy": { "type": "string" },
+        "issuedAt": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "notes": { "type": "string" },
+        "stockLevelBefore": { "type": "number" },
+        "relatedArea": { "type": "string" },
+        "receiverEmail": { "type": "string" }
+      },
+      "required": ["id", "stockId", "stockName", "issuedTo", "quantity", "issuedBy", "issuedAt", "stockLevelBefore", "relatedArea", "receiverEmail"]
+    },
+    "InAppMessage": {
+      "title": "In-App Message",
+      "description": "Represents a user message or system notification with receipt acknowledgement capability",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderEmail": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "receiverEmail": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "isSystem": { "type": "boolean" },
+        "acknowledgementStatus": { "type": "string", "enum": ["pending", "acknowledged", "none"] },
+        "acknowledgedAt": { "type": "string" },
+        "relatedAssetId": { "type": "string" },
+        "relatedAssetName": { "type": "string" },
+        "relatedStockIssueId": { "type": "string" },
+        "relatedStockIssueName": { "type": "string" },
+        "quantity": { "type": "number" }
+      },
+      "required": ["id", "senderEmail", "receiverEmail", "content", "timestamp", "isRead", "isSystem", "acknowledgementStatus"]
+    }
+  },
+  "firestore": {
+    "/assets/{assetId}": {
+      "schema": "Asset",
+      "description": "Stores company hardware, network devices, computers, printers, etc."
+    },
+    "/tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "Stores assistance/helpdesk support tickets"
+    },
+    "/problems/{problemId}": {
+      "schema": "Problem",
+      "description": "Stores high-level problem and root-cause files"
+    },
+    "/changes/{changeId}": {
+      "schema": "Change",
+      "description": "Stores infrastructure change records and planning schedules"
+    },
+    "/logs/{logId}": {
+      "schema": "Log",
+      "description": "Stores diagnostic logs and critical security alerts"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Stores IT projects and milestones"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores company users, technicians and administrator roles"
+    },
+    "/nvrs/{nvrId}": {
+      "schema": "NVR",
+      "description": "Stores security NVR registration details"
+    },
+    "/cameras/{cameraId}": {
+      "schema": "Camera",
+      "description": "Stores security cameras details and protocols settings"
+    },
+    "/stock_issues/{issueId}": {
+      "schema": "StockIssue",
+      "description": "Stores records of stock items issued out to personnel"
+    },
+    "/messages/{messageId}": {
+      "schema": "InAppMessage",
+      "description": "Stores user messages, system alerts, and receipt acknowledgements"
+    }
+  }
+}

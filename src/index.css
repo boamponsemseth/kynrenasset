@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom minimal scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Sophisticated grid utility */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* System-Wide Monochrome High-Contrast Overrides */
+html.high-contrast {
+  filter: grayscale(100%) contrast(140%) brightness(105%);
+}
+
+html.high-contrast * {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+html.high-contrast .bg-indigo-600,
+html.high-contrast .bg-indigo-500,
+html.high-contrast .bg-blue-600,
+html.high-contrast .bg-emerald-500,
+html.high-contrast .bg-teal-500 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.high-contrast .text-indigo-400,
+html.high-contrast .text-indigo-500,
+html.high-contrast .text-cyan-400,
+html.high-contrast .text-emerald-400,
+html.high-contrast .text-teal-400,
+html.high-contrast .text-amber-500 {
+  color: #ffffff !important;
+}
+
+/* Subtle Row Selection Pulse Animations */
+@keyframes rowPulse {
+  0% {
+    background-color: rgba(99, 102, 241, 0.05); /* Indigo-500/5 */
+  }
+  50% {
+    background-color: rgba(99, 102, 241, 0.15); /* Indigo-500/15 */
+  }
+  100% {
+    background-color: rgba(99, 102, 241, 0.05);
+  }
+}
+
+@keyframes rowActivePulse {
+  0% {
+    background-color: rgba(16, 185, 129, 0.06); /* Emerald-500/6 */
+  }
+  50% {
+    background-color: rgba(16, 185, 129, 0.18); /* Emerald-500/18 */
+  }
+  100% {
+    background-color: rgba(16, 185, 129, 0.06);
+  }
+}
+
+.animate-row-pulse {
+  animation: rowPulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-row-active-pulse {
+  animation: rowActivePulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+

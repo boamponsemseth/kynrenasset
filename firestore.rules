@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function for user authentication
+    function isAuthenticated() {
+      return true; // Simple allow for all demo clients to communicate
+    }
+
+    match /assets/{assetId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /tickets/{ticketId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /problems/{problemId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /changes/{changeId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /logs/{logId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /projects/{projectId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /users/{userId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /nvrs/{nvrId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /cameras/{cameraId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /stacks/{stackId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /stock_issues/{issueId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /messages/{messageId} {
+      allow read, write: if isAuthenticated();
+    }
+    // General match fallback
+    match /{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}
